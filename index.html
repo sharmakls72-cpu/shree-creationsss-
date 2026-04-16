@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shree Creations – Handmade Pearl Products</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5A3;
+    --gold-dark: #A07840;
+    --pink: #F5D7DC;
+    --pink-mid: #EBB8C2;
+    --pink-deep: #D4899A;
+    --white: #FFFAF8;
+    --cream: #FDF4EE;
+    --text-dark: #3A2A1E;
+    --text-mid: #6B4C3B;
+    --text-soft: #9E7A6A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(255, 250, 248, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--gold-light);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; color: var(--text-dark);
+    letter-spacing: 0.03em;
+  }
+  .nav-brand span { color: var(--gold-dark); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; font-size: 0.85rem; font-weight: 500;
+    color: var(--text-mid); letter-spacing: 0.05em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-dark); }
+  .nav-wa {
+    background: #25D366; color: white;
+    border: none; padding: 0.5rem 1.1rem; border-radius: 24px;
+    font-family: 'Poppins', sans-serif; font-size: 0.82rem; font-weight: 500;
+    cursor: pointer; text-decoration: none;
+    display: flex; align-items: center; gap: 0.4rem;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-wa:hover { background: #1da851; transform: scale(1.03); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--text-dark); border-radius: 2px; transition: 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh; padding-top: 64px;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    background: linear-gradient(160deg, var(--cream) 0%, var(--pink) 55%, var(--gold-light) 100%);
+    position: relative; overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 60%, rgba(201,169,110,0.18) 0%, transparent 70%);
+  }
+  .pearl-deco {
+    position: absolute; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.9), rgba(201,169,110,0.3));
+    border: 1px solid rgba(201,169,110,0.4);
+    animation: float 6s ease-in-out infinite;
+  }
+  .pearl-deco:nth-child(1) { width: 80px; height: 80px; top: 15%; left: 8%; animation-delay: 0s; }
+  .pearl-deco:nth-child(2) { width: 50px; height: 50px; top: 30%; right: 10%; animation-delay: 1s; }
+  .pearl-deco:nth-child(3) { width: 35px; height: 35px; bottom: 25%; left: 15%; animation-delay: 2s; }
+  .pearl-deco:nth-child(4) { width: 65px; height: 65px; bottom: 20%; right: 8%; animation-delay: 0.5s; }
+  .pearl-deco:nth-child(5) { width: 25px; height: 25px; top: 20%; left: 40%; animation-delay: 1.5s; }
+  @keyframes float {
+    0%,100% { transform: translateY(0px); }
+    50% { transform: translateY(-18px); }
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 750px; padding: 2rem; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(201,169,110,0.15);
+    border: 1px solid var(--gold);
+    color: var(--gold-dark);
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 0.4rem 1.2rem; border-radius: 24px; margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    line-height: 1.15;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+  }
+  .hero-title em { color: var(--gold-dark); font-style: italic; }
+  .hero-sub {
+    font-size: 1.05rem; font-weight: 300; color: var(--text-mid);
+    max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.7;
+  }
+  .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold-dark); color: white;
+    padding: 0.85rem 2rem; border-radius: 4px;
+    font-family: 'Poppins', sans-serif; font-size: 0.9rem; font-weight: 500;
+    text-decoration: none; letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold); transform: translateY(-2px); }
+  .btn-wa {
+    background: #25D366; color: white;
+    padding: 0.85rem 2rem; border-radius: 4px;
+    font-family: 'Poppins', sans-serif; font-size: 0.9rem; font-weight: 500;
+    text-decoration: none; letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-wa:hover { background: #1da851; transform: translateY(-2px); }
+  .hero-stats {
+    margin-top: 3.5rem;
+    display: flex; gap: 2.5rem; justify-content: center; flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold-dark); }
+  .stat-label { font-size: 0.75rem; font-weight: 400; color: var(--text-soft); letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 5rem 2rem; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold-dark); margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--text-dark); margin-bottom: 1rem;
+  }
+  .section-desc { font-size: 0.95rem; font-weight: 300; color: var(--text-soft); max-width: 520px; line-height: 1.8; }
+  .section-header { margin-bottom: 3rem; }
+  .section-header.center { text-align: center; }
+  .section-header.center .section-desc { margin: 0 auto; }
+  .divider {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 1rem 0 0;
+  }
+  .divider.center { margin: 1rem auto 0; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--cream); }
+  .about-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img-placeholder {
+    width: 100%; aspect-ratio: 4/5; border-radius: 4px;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--gold-light) 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 4rem; color: var(--gold-dark);
+  }
+  .about-img-placeholder p { font-size: 0.85rem; color: var(--text-soft); margin-top: 0.5rem; font-weight: 300; }
+  .about-badge {
+    position: absolute; bottom: -1rem; right: -1rem;
+    background: var(--gold-dark); color: white;
+    padding: 1rem 1.4rem; border-radius: 4px; text-align: center;
+  }
+  .about-badge-num { font-family: 'Playfair Display', serif; font-size: 2rem; display: block; }
+  .about-badge-text { font-size: 0.75rem; letter-spacing: 0.06em; }
+  .about-features { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .about-feat {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1rem 1.2rem; background: white; border-radius: 4px;
+    border-left: 3px solid var(--gold);
+  }
+  .about-feat-icon { font-size: 1.3rem; flex-shrink: 0; }
+  .about-feat-title { font-weight: 500; font-size: 0.9rem; color: var(--text-dark); }
+  .about-feat-text { font-size: 0.82rem; color: var(--text-soft); line-height: 1.6; }
+
+  /* ── BEST SELLERS ── */
+  #bestsellers { background: white; }
+  .bs-wrap { max-width: 1100px; margin: 0 auto; }
+  .bs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+  .product-card {
+    background: var(--cream); border-radius: 4px; overflow: hidden;
+    border: 1px solid var(--gold-light);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .product-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(160,120,64,0.15); }
+  .product-img {
+    width: 100%; aspect-ratio: 1/1;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--gold-light) 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 3rem; position: relative;
+  }
+  .product-badge {
+    position: absolute; top: 0.7rem; left: 0.7rem;
+    background: var(--gold-dark); color: white;
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.06em;
+    padding: 0.25rem 0.7rem; border-radius: 2px;
+  }
+  .product-info { padding: 1.2rem; }
+  .product-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--text-dark); margin-bottom: 0.3rem; }
+  .product-desc { font-size: 0.8rem; color: var(--text-soft); line-height: 1.6; margin-bottom: 1rem; }
+  .product-order {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: #25D366; color: white;
+    padding: 0.5rem 1rem; border-radius: 3px;
+    font-size: 0.8rem; font-weight: 500; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .product-order:hover { background: #1da851; transform: scale(1.03); }
+
+  /* ── CUSTOM ORDERS ── */
+  #custom {
+    background: linear-gradient(135deg, var(--gold-dark) 0%, #8B5E3C 100%);
+    text-align: center; padding: 4rem 2rem;
+  }
+  .custom-inner { max-width: 700px; margin: 0 auto; }
+  #custom .section-label { color: var(--gold-light); }
+  #custom .section-title { color: white; }
+  #custom .section-desc { color: rgba(255,255,255,0.8); margin: 0 auto 2rem; }
+  .custom-features {
+    display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-bottom: 2.5rem;
+  }
+  .custom-tag {
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+    color: white; padding: 0.45rem 1.1rem; border-radius: 24px; font-size: 0.83rem;
+  }
+  .btn-white {
+    background: white; color: var(--gold-dark);
+    padding: 0.85rem 2.5rem; border-radius: 4px;
+    font-family: 'Poppins', sans-serif; font-size: 0.9rem; font-weight: 600;
+    text-decoration: none; letter-spacing: 0.04em;
+    display: inline-block; transition: transform 0.15s;
+  }
+  .btn-white:hover { transform: translateY(-2px); }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--cream); }
+  .gallery-wrap { max-width: 1100px; margin: 0 auto; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto;
+    gap: 1rem;
+  }
+  .gallery-item {
+    border-radius: 4px; overflow: hidden;
+    background: linear-gradient(135deg, var(--pink), var(--gold-light));
+    aspect-ratio: 1/1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    transition: transform 0.25s;
+    cursor: pointer;
+    position: relative;
+  }
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; aspect-ratio: 1/1; }
+  .gallery-item:hover { transform: scale(1.02); }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: rgba(160,120,64,0.35);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.25s;
+    font-size: 1.5rem;
+  }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: white; }
+  .test-wrap { max-width: 1100px; margin: 0 auto; }
+  .test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .test-card {
+    background: var(--cream); padding: 2rem; border-radius: 4px;
+    border: 1px solid var(--gold-light); position: relative;
+  }
+  .test-quote {
+    font-family: 'Playfair Display', serif; font-size: 3rem;
+    color: var(--gold-light); position: absolute; top: 0.8rem; right: 1.2rem;
+    line-height: 1;
+  }
+  .test-text { font-size: 0.9rem; color: var(--text-mid); line-height: 1.8; margin-bottom: 1.2rem; }
+  .test-author { display: flex; align-items: center; gap: 0.8rem; }
+  .test-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-mid), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 0.9rem; color: white;
+  }
+  .test-name { font-weight: 500; font-size: 0.88rem; color: var(--text-dark); }
+  .test-loc { font-size: 0.75rem; color: var(--text-soft); }
+  .stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 0.8rem; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--cream); }
+  .contact-wrap { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--pink); border: 1px solid var(--pink-mid);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-item-title { font-weight: 500; font-size: 0.88rem; color: var(--text-dark); }
+  .contact-item-val { font-size: 0.85rem; color: var(--text-soft); }
+  .wa-big {
+    margin-top: 1.5rem; display: inline-flex; align-items: center; gap: 0.7rem;
+    background: #25D366; color: white;
+    padding: 1rem 2rem; border-radius: 4px;
+    font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 500;
+    text-decoration: none; width: fit-content;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .wa-big:hover { background: #1da851; transform: translateY(-2px); }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.82rem; font-weight: 500; color: var(--text-mid); }
+  .form-group input, .form-group textarea {
+    padding: 0.75rem 1rem; border: 1px solid var(--gold-light);
+    border-radius: 4px; font-family: 'Poppins', sans-serif; font-size: 0.88rem;
+    background: white; color: var(--text-dark); outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-group textarea { min-height: 120px; resize: vertical; }
+  .btn-submit {
+    background: var(--gold-dark); color: white;
+    padding: 0.85rem; border-radius: 4px; border: none;
+    font-family: 'Poppins', sans-serif; font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; letter-spacing: 0.04em; transition: background 0.2s;
+  }
+  .btn-submit:hover { background: var(--gold); }
+  .form-success {
+    display: none; background: #e6f9ee; border: 1px solid #25D366;
+    color: #155724; padding: 0.8rem 1rem; border-radius: 4px; font-size: 0.88rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-dark); color: rgba(255,255,255,0.7);
+    text-align: center; padding: 2.5rem 2rem;
+  }
+  footer .footer-brand {
+    font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--gold-light);
+    margin-bottom: 0.5rem;
+  }
+  footer p { font-size: 0.82rem; line-height: 1.7; }
+  .footer-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin: 1rem 0; }
+  .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold-light); }
+
+  /* ── MOBILE NAV ── */
+  .mobile-nav {
+    display: none; position: fixed; top: 64px; left: 0; right: 0;
+    background: var(--white); border-bottom: 1px solid var(--gold-light);
+    padding: 1rem 2rem; z-index: 999;
+    flex-direction: column; gap: 1rem;
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a {
+    text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    color: var(--text-mid); padding: 0.4rem 0; letter-spacing: 0.05em;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .contact-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item:nth-child(1) { grid-column: span 2; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+  }
+  @media (max-width: 600px) {
+    nav { padding: 0 1.2rem; }
+    section { padding: 3.5rem 1.2rem; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item:nth-child(1) { grid-column: span 2; }
+    .hero-cta { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-brand">Shree <span>Creations</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#bestsellers">Products</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-wa" href="https://wa.me/919403664072?text=Hello%20Shree%20Creations!%20I%27m%20interested%20in%20your%20handmade%20pearl%20products." target="_blank">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    WhatsApp
+  </a>
+  <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#bestsellers" onclick="closeMenu()">Products</a>
+  <a href="#gallery" onclick="closeMenu()">Gallery</a>
+  <a href="#testimonials" onclick="closeMenu()">Reviews</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="pearl-deco"></div>
+  <div class="pearl-deco"></div>
+  <div class="pearl-deco"></div>
+  <div class="pearl-deco"></div>
+  <div class="pearl-deco"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Handcrafted with Love ✦</div>
+    <h1 class="hero-title">
+      Handmade <em>Pearl</em><br>Creations
+    </h1>
+    <p class="hero-sub">Elegant, Durable &amp; Handcrafted with Love — each piece a reflection of artistry passed down through years of dedication.</p>
+    <div class="hero-cta">
+      <a href="#bestsellers" class="btn-primary">View Collection</a>
+      <a href="https://wa.me/919403664072?text=Hello!%20I%27d%20like%20to%20order%20from%20Shree%20Creations." target="_blank" class="btn-wa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order on WhatsApp
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">8+</div><div class="stat-label">Years Experience</div></div>
+      <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Happy Customers</div></div>
+      <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Unique Designs</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <div class="about-img-placeholder">
+        🧵
+        <p>Megha Sharma — Artisan</p>
+      </div>
+      <div class="about-badge">
+        <span class="about-badge-num">8+</span>
+        <span class="about-badge-text">Years of Craft</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-header">
+        <p class="section-label">Our Story</p>
+        <h2 class="section-title">Crafted by Passion,<br>Perfected by Years</h2>
+        <div class="divider"></div>
+        <p class="section-desc" style="margin-top:1rem;">Shree Creations was born from Megha Sharma's love for handmade artistry. For over 8 years, every piece has been carefully crafted using fine pearls and materials, ensuring elegance that lasts a lifetime.</p>
+      </div>
+      <div class="about-features">
+        <div class="about-feat">
+          <div class="about-feat-icon">🤍</div>
+          <div>
+            <div class="about-feat-title">Handmade with Heart</div>
+            <div class="about-feat-text">Every product is individually crafted — no machines, no shortcuts. Just skilled hands and years of experience.</div>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">✨</div>
+          <div>
+            <div class="about-feat-title">Premium Pearl Quality</div>
+            <div class="about-feat-text">We use carefully selected pearls and beads that maintain their shine and durability over years of use.</div>
+          </div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">🎨</div>
+          <div>
+            <div class="about-feat-title">Custom &amp; Unique Designs</div>
+            <div class="about-feat-text">Can't find what you're looking for? We accept custom orders tailored to your exact preferences.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEST SELLERS -->
+<section id="bestsellers">
+  <div class="bs-wrap">
+    <div class="section-header center">
+      <p class="section-label">Our Collection</p>
+      <h2 class="section-title">Best Selling Products</h2>
+      <div class="divider center"></div>
+      <p class="section-desc" style="margin-top:1rem;">Each piece is handcrafted with love and attention to detail. Order directly via WhatsApp for the freshest creations.</p>
+    </div>
+    <div class="bs-grid">
+
+      <div class="product-card">
+        <div class="product-img">👜<div class="product-badge">Best Seller</div></div>
+        <div class="product-info">
+          <div class="product-name">Pearl Purse</div>
+          <div class="product-desc">Elegant handcrafted pearl purse, perfect for weddings and festive occasions. Durable lining with magnetic clasp.</div>
+          <a href="https://wa.me/919403664072?text=Hello!%20I%27d%20like%20to%20order%20a%20Pearl%20Purse." target="_blank" class="product-order">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">🔑</div>
+        <div class="product-info">
+          <div class="product-name">Pearl Keychain</div>
+          <div class="product-desc">Beautiful beaded pearl keychains — a perfect gifting option that combines utility with elegance.</div>
+          <a href="https://wa.me/919403664072?text=Hello!%20I%27d%20like%20to%20order%20a%20Pearl%20Keychain." target="_blank" class="product-order">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">📱<div class="product-badge">Trending</div></div>
+        <div class="product-info">
+          <div class="product-name">Pearl Mobile Cover</div>
+          <div class="product-desc">Stunning handmade pearl mobile covers that protect your phone in style. Available for all major models.</div>
+          <a href="https://wa.me/919403664072?text=Hello!%20I%27d%20like%20to%20order%20a%20Pearl%20Mobile%20Cover." target="_blank" class="product-order">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">🕉️</div>
+        <div class="product-info">
+          <div class="product-name">Krishna Bhagwan Dress</div>
+          <div class="product-desc">Intricately designed pearl dresses for Krishna idols — perfect for festivals and puja rooms.</div>
+          <a href="https://wa.me/919403664072?text=Hello!%20I%27d%20like%20to%20order%20a%20Krishna%20Bhagwan%20Dress." target="_blank" class="product-order">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">🖼️</div>
+        <div class="product-info">
+          <div class="product-name">Wall Hangings</div>
+          <div class="product-desc">Decorative pearl wall hangings that bring elegance and spirituality to any room or entrance.</div>
+          <a href="https://wa.me/919403664072?text=Hello!%20I%27d%20like%20to%20order%20a%20Wall%20Hanging." target="_blank" class="product-order">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">🪄</div>
+        <div class="product-info">
+          <div class="product-name">Toran &amp; Clutch</div>
+          <div class="product-desc">Handcrafted pearl torans for your doorway and stylish pearl clutches for special events and celebrations.</div>
+          <a href="https://wa.me/919403664072?text=Hello!%20I%27d%20like%20to%20order%20a%20Toran%20or%20Clutch." target="_blank" class="product-order">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Order on WhatsApp
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOM ORDERS -->
+<section id="custom">
+  <div class="custom-inner">
+    <p class="section-label">✦ Personalised For You</p>
+    <h2 class="section-title">Custom Orders Available</h2>
+    <p class="section-desc">Have a design in mind? We bring your vision to life. From personalised gifts to bulk orders for events — tell us what you need.</p>
+    <div class="custom-features">
+      <span class="custom-tag">Wedding & Bridal Gifts</span>
+      <span class="custom-tag">Festival Decorations</span>
+      <span class="custom-tag">Bulk Corporate Orders</span>
+      <span class="custom-tag">Custom Colours & Sizes</span>
+      <span class="custom-tag">Personalised Names</span>
+      <span class="custom-tag">Return Gifts</span>
+    </div>
+    <a href="https://wa.me/919403664072?text=Hello!%20I%27d%20like%20to%20place%20a%20custom%20order%20with%20Shree%20Creations." target="_blank" class="btn-white">Enquire for Custom Order</a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-wrap">
+    <div class="section-header center">
+      <p class="section-label">Our Work</p>
+      <h2 class="section-title">Product Gallery</h2>
+      <div class="divider center"></div>
+    </div>
+    <div class="gallery-grid">
+    <div class="gallery-item">
+    <img src="gallery1.jpg" style="width:100%; height:100%; object-fit:cover;">
+    <div class="gallery-overlay">🔍</div>
+  </div>
+
+  <div class="gallery-item">
+    <img src="gallery2.jpg" style="width:100%; height:100%; object-fit:cover;">
+    <div class="gallery-overlay">🔍</div>
+  </div>
+
+  <div class="gallery-item">
+    <img src="gallery3.jpg" style="width:100%; height:100%; object-fit:cover;">
+    <div class="gallery-overlay">🔍</div>
+  </div>
+
+  <div class="gallery-item">
+    <img src="gallery4.jpg" style="width:100%; height:100%; object-fit:cover;">
+    <div class="gallery-overlay">🔍</div>
+  </div>
+
+  <div class="gallery-item">
+    <img src="gallery5.jpg" style="width:100%; height:100%; object-fit:cover;">
+    <div class="gallery-overlay">🔍</div>
+  </div>
+
+  <div class="gallery-item">
+    <img src="gallery6.jpg" style="width:100%; height:100%; object-fit:cover;">
+    <div class="gallery-overlay">🔍</div>
+  </div>
+
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="test-wrap">
+    <div class="section-header center">
+      <p class="section-label">Customer Love</p>
+      <h2 class="section-title">What People Say</h2>
+      <div class="divider center"></div>
+    </div>
+    <div class="test-grid">
+
+      <div class="test-card">
+        <div class="test-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="test-text">I ordered a pearl purse for my daughter's wedding. The craftsmanship was absolutely stunning — everyone asked where I got it. Megha didi is truly talented and delivered on time!</p>
+        <div class="test-author">
+          <div class="test-avatar">S</div>
+          <div>
+            <div class="test-name">Sunita Patil</div>
+            <div class="test-loc">Latur, Maharashtra</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card">
+        <div class="test-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="test-text">I bought a Krishna dress for my home mandir during Janmashtami. The pearl work is so fine and the colours were exactly as described on WhatsApp. Will order again soon!</p>
+        <div class="test-author">
+          <div class="test-avatar">P</div>
+          <div>
+            <div class="test-name">Priya Deshmukh</div>
+            <div class="test-loc">Nanded, Maharashtra</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card">
+        <div class="test-quote">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="test-text">Ordered bulk keychains as return gifts for my function. Got them delivered quickly and the quality was better than I expected. Great communication and packaging too. Highly recommended!</p>
+        <div class="test-author">
+          <div class="test-avatar">R</div>
+          <div>
+            <div class="test-name">Rekha Jadhav</div>
+            <div class="test-loc">Osmanabad, Maharashtra</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div>
+      <div class="section-header">
+        <p class="section-label">Get in Touch</p>
+        <h2 class="section-title">Order or Enquire</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-item-title">Phone</div>
+            <div class="contact-item-val">+91 94036 64072</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">👩‍🎨</div>
+          <div>
+            <div class="contact-item-title">Owner</div>
+            <div class="contact-item-val">Megha Sharma</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-item-title">Location</div>
+            <div class="contact-item-val">Parli Vaijnath, Maharashtra, India</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⏰</div>
+          <div>
+            <div class="contact-item-title">Working Hours</div>
+            <div class="contact-item-val">Mon – Sat, 9:00 AM – 7:00 PM</div>
+          </div>
+        </div>
+      </div>
+      <a href="https://wa.me/919403664072?text=Hello%20Shree%20Creations!%20I%27d%20like%20to%20enquire%20about%20your%20products." target="_blank" class="wa-big">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+    <div>
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; color:var(--text-dark); margin-bottom:1.5rem;">Send a Message</h3>
+      <div class="contact-form" id="contactForm">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="e.g. Priya Sharma">
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX">
+        </div>
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" placeholder="Tell us what you're looking for..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="sendViaWhatsApp()">Send Message via WhatsApp</button>
+        <div class="form-success" id="formSuccess">Your message has been sent! We'll get back to you soon.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Shree Creations</div>
+  <p>Handmade Pearl Products by Megha Sharma | Parli Vaijnath, Maharashtra</p>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#bestsellers">Products</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+    <a href="https://wa.me/919403664072" target="_blank">WhatsApp</a>
+  </div>
+  <p style="margin-top:0.5rem; font-size:0.78rem;">© 2025 Shree Creations. All rights reserved. Made with ♥ in Maharashtra.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  const nav = document.getElementById('mobileNav');
+  nav.classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('mobileNav').classList.remove('open');
+}
+
+function sendViaWhatsApp() {
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const message = document.getElementById('message').value.trim();
+  if (!name || !message) {
+    alert('Please fill in your name and message.');
+    return;
+  }
+  const text = encodeURIComponent(`Hello Shree Creations!\n\nName: ${name}\nPhone: ${phone || 'Not provided'}\n\nMessage: ${message}`);
+  window.open(`https://wa.me/919403664072?text=${text}`, '_blank');
+  document.getElementById('formSuccess').style.display = 'block';
+  document.getElementById('name').value = '';
+  document.getElementById('phone').value = '';
+  document.getElementById('message').value = '';
+}
+
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 20) {
+    nav.style.boxShadow = '0 2px 20px rgba(160,120,64,0.12)';
+  } else {
+    nav.style.boxShadow = 'none';
+  }
+});
+</script>
+</body>
+</html>
